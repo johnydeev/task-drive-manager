@@ -73,6 +73,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # El runner viene logueado en Docker Hub con una credencial de GitHub ("githubactions").
+      # Cuando Docker Hub la rechaza, falla la descarga de moby/buildkit (y la de node) con
+      # "authentication required - incorrect username or password", aunque las imágenes sean
+      # públicas. Sin login se bajan anónimas; el límite anónimo sobra para este build.
+      - name: Descargar imágenes públicas sin la credencial del runner
+        run: docker logout || true
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Login to GHCR
