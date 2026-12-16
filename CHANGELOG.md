@@ -7,12 +7,10 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
-### Added
-- **Unidad funcional en el selector de dptos.** Al cargar una tarea, cada departamento muestra
-  su UF (`1°A — UF 12`), para no confundir unidades entre sí. Se toma de la columna `uf` de la
-  hoja `Dptos`; si está vacía, se muestra solo el departamento
-
 ### Fixed
+- **El selector de dptos se veía distinto según el edificio.** Mostraba la UF al lado del dpto
+  solo donde la hoja `Dptos` la tenía cargada (ej. Talcahuano 16, sí; Almirante Brown 706, no).
+  Ahora muestra solo el dpto en todos los edificios
 - **Al cargar una tarea, el selector de dptos quedaba vacío en todos los edificios.** Al agregar
   la columna `uf` en la hoja `Dptos`, `edificio_ref` pasó de la C a la D y la app solo leía
   `A:C`: los dptos llegaban sin edificio y el filtro los descartaba a todos. Ahora se lee `A:F`

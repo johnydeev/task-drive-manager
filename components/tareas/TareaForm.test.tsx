@@ -57,13 +57,16 @@ describe("TareaForm (componente)", () => {
     await waitFor(() => expect(screen.getByRole("option", { name: "Edif A" })).toBeInTheDocument());
   });
 
-  it("muestra la UF junto al dpto en el selector, y solo el dpto si no tiene UF", async () => {
+  // Solo el dpto, tenga o no UF cargada: mostrarla solo donde la planilla la tiene hacía que
+  // el selector se viera distinto según el edificio.
+  it("muestra solo el dpto en el selector, aunque tenga UF", async () => {
     const user = userEvent.setup();
     renderForm();
     await user.click(screen.getByPlaceholderText("Elegí un edificio"));
     await user.click(await screen.findByRole("option", { name: "Edif A" }));
-    expect(await screen.findByRole("option", { name: "1A — UF 12" })).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: "1A" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "2B" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /UF/ })).not.toBeInTheDocument();
   });
 
   it("bloquea el submit y muestra errores si faltan campos requeridos", async () => {

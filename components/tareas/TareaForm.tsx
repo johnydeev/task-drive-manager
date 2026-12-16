@@ -82,7 +82,7 @@ export function TareaForm({ mode, initial, onSubmitSuccess }: Props) {
             </option>
             {f.dptoOptions.map((d) => (
               <option key={d.idDpto} value={d.dpto}>
-                {d.uf ? `${d.dpto} — UF ${d.uf}` : d.dpto}
+                {d.dpto}
               </option>
             ))}
           </select>
