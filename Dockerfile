@@ -18,6 +18,9 @@ COPY . .
 # Suprimir warning de serwist con turbopack — usamos webpack a propósito.
 ENV SERWIST_SUPPRESS_TURBOPACK_WARNING=1
 ENV NEXT_TELEMETRY_DISABLED=1
+# El chequeo de TypeScript de `next build` pasa los ~2 GB de heap por defecto de Node 20
+# ("JavaScript heap out of memory"). Solo en este stage: no afecta al contenedor que corre.
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 # Marca de la app. Las NEXT_PUBLIC_* se hornean en el BUILD, así que hay que pasarlas acá
 # (no alcanza con el .env de runtime). Sin build-arg, la app usa el default "Task Drive Manager".

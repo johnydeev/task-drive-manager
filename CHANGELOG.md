@@ -17,6 +17,10 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.h
   la columna `uf` en la hoja `Dptos`, `edificio_ref` pasó de la C a la D y la app solo leía
   `A:C`: los dptos llegaban sin edificio y el filtro los descartaba a todos. Ahora se lee `A:F`
   (las partes comunes viven en su propia hoja y no estaban afectadas)
+- **Los consorcios marcados `ACTIVO = FALSE` seguían apareciendo.** La app buscaba `ACTIVO` en
+  la columna E de `_Consorcios`, pero está en la D: leía siempre vacío y los tomaba a todos como
+  activos. Además el `TRUE` de esa columna se cargaba como si fuera un nombre alternativo. Ahora
+  las columnas se ubican por el encabezado
 - **La app instalada no rotaba en tablets.** Quedaba trabada en vertical aunque se girara el
   dispositivo (en el navegador sí rotaba). Ahora la orientación la decide la tablet. En iPad hay
   que desinstalar y volver a instalar la app para que tome el cambio

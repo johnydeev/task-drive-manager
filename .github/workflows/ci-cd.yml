@@ -46,6 +46,9 @@ jobs:
       - name: Build (smoke test)
         env:
           SERWIST_SUPPRESS_TURBOPACK_WARNING: "1"
+          # El chequeo de TypeScript de `next build` pasa los ~2 GB de heap por defecto de
+          # Node 20 y el build muere con "JavaScript heap out of memory". El runner tiene 16 GB.
+          NODE_OPTIONS: "--max-old-space-size=4096"
           # Variables minimas para el build (no se conectan a APIs reales).
           GOOGLE_SHEET_ID: "fake-build-sheet"
           GOOGLE_CONSORCIOS_SHEET_ID: "fake-consorcios"

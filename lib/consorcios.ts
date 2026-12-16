@@ -2,11 +2,12 @@ import { readRangeFromSpreadsheet } from "./sheets-client";
 import { getConsorciosSheetId } from "./google-auth";
 import { isDemoMode } from "./demo-mode";
 import { getDemoEdificios } from "./demo-data";
+import { buildHeaderMap } from "./sheets/headers";
 
 export interface Consorcio {
-  nombre: string; // NOMBRE CANÓNICO (col A)
-  cuit: string | null; // CUIT (col B)
-  nombresAlternativos: string[]; // NOMBRES ALTERNATIVOS (C) + ALIAS (D), separados por "|"
+  nombre: string; // NOMBRE CANÓNICO
+  cuit: string | null; // CUIT
+  nombresAlternativos: string[]; // NOMBRES ALTERNATIVOS (+ ALIAS si la hoja lo tiene), separados por "|"
 }
 
 // Parte un campo con nombres separados por "|" en una lista limpia.
@@ -17,14 +18,35 @@ function splitAlternativos(...campos: (string | undefined)[]): string[] {
     .filter((s) => s !== "");
 }
 
-// Mapea filas crudas de _Consorcios (rango A2:E, sin header) a Consorcios activos.
+const COL_NOMBRE = "nombre canonico";
+const ALIAS_NOMBRE = ["nombre"];
+
+// ACTIVO vacío cuenta como activo: las altas que hace ia-drive-doc-processor solo escriben
+// A:C, y un consorcio nuevo tiene que aparecer sin que nadie tilde nada.
+function isActive(valor: string): boolean {
+  return valor.trim().toUpperCase() !== "FALSE";
+}
+
+// Mapea _Consorcios (con su fila de encabezados) a Consorcios activos. Las columnas se
+// ubican por el NOMBRE del encabezado, no por posición: A:C los mantiene el otro sistema y
+// ACTIVO es una columna nuestra que ya cambió de lugar una vez (estaba prevista en la E y
+// quedó en la D, y la app leía la E vacía: ningún consorcio se daba de baja).
 export function rowsToConsorcios(rows: string[][]): Consorcio[] {
-  return rows
-    .filter((r) => r[0] && r[0].trim() !== "" && isActive(r))
+  if (rows.length === 0) return [];
+  const [header = [], ...datos] = rows;
+  const h = buildHeaderMap(header);
+  // Sin el encabezado del nombre no hay de dónde leer: mejor fallar fuerte (y caer al cache
+  // viejo si lo hay) que devolver cero consorcios y rechazar todas las tareas.
+  if (h.index(COL_NOMBRE, ALIAS_NOMBRE) === -1) {
+    throw new Error('_Consorcios: falta el encabezado "NOMBRE CANÓNICO" en la fila 1');
+  }
+  const nombreDe = (r: string[]) => h.get(r, COL_NOMBRE, ALIAS_NOMBRE).trim();
+  return datos
+    .filter((r) => nombreDe(r) !== "" && isActive(h.get(r, "activo")))
     .map((r) => ({
-      nombre: r[0]!.trim(),
-      cuit: r[1]?.trim() || null,
-      nombresAlternativos: splitAlternativos(r[2], r[3]),
+      nombre: nombreDe(r),
+      cuit: h.get(r, "cuit").trim() || null,
+      nombresAlternativos: splitAlternativos(h.get(r, "nombres alternativos"), h.get(r, "alias")),
     }));
 }
 
@@ -45,12 +67,6 @@ export function _resetCache(opts?: { keepStale?: boolean }) {
   }
 }
 
-function isActive(row: string[]): boolean {
-  const col = row[4];
-  if (col === undefined || col === "") return true;
-  return col.toString().toUpperCase() !== "FALSE";
-}
-
 export async function getConsorciosActivos(): Promise<Consorcio[]> {
   if (isDemoMode()) {
     return getDemoEdificios().map((e) => ({ nombre: e.nombre, cuit: null, nombresAlternativos: [] }));
@@ -61,14 +77,14 @@ export async function getConsorciosActivos(): Promise<Consorcio[]> {
   }
 
   try {
-    const rows = await readRangeFromSpreadsheet(getConsorciosSheetId(), "_Consorcios!A2:E");
+    const rows = await readRangeFromSpreadsheet(getConsorciosSheetId(), "_Consorcios!A1:F");
     const data = rowsToConsorcios(rows);
 
     cache = { data, expires: Date.now() + TTL_MS, stale: data };
     return data;
   } catch (err) {
     if (cache?.stale && cache.stale.length > 0) {
-      console.warn("[consorcios] usando stale cache, red caída:", err);
+      console.warn("[consorcios] usando stale cache, falló la lectura:", err);
       return cache.stale;
     }
     throw err;

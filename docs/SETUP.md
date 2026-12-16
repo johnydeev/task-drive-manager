@@ -37,7 +37,7 @@ npm run icons  # genera íconos PWA desde public/logo-source.png
 
 **Archivo de consorcios** (`GOOGLE_CONSORCIOS_SHEET_ID`, externo, solo lectura) — tabs:
 
-- `_Consorcios` — A=NOMBRE CANÓNICO, B=CUIT, E=ACTIVO. Listado de edificios.
+- `_Consorcios` — NOMBRE CANÓNICO · CUIT · NOMBRES ALTERNATIVOS (separados por `|`) · ACTIVO. Listado de edificios. A:C los mantiene ia-drive-doc-processor; ACTIVO es de esta app (`FALSE` = dado de baja; vacío = activo). Las columnas se ubican por el nombre del header (fila 1), no por su posición: sin el header `NOMBRE CANÓNICO` la lectura falla
 - `_Proveedores` — A=nombre del proveedor.
 
 **Compartir** el archivo principal con el Service Account como **Editor**, y el de consorcios como **Lector**.
