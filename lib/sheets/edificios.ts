@@ -31,7 +31,7 @@ export async function getEdificios(): Promise<Edificio[]> {
 // Se re-exporta para no romper los imports que ya la traían de este módulo.
 export { edificioMatches };
 
-// Headers: id_dpto · dpto · edificio_ref · edificio_cuit (edificio_cuit se puebla en Fase 2).
+// Headers: id_dpto · uf · dpto · edificio_ref · edificio_cuit (edificio_cuit se puebla en Fase 2).
 export function rowsToDptos(rows: string[][]): Dpto[] {
   if (rows.length === 0) return [];
   const h = buildHeaderMap(rows[0] ?? []);
@@ -39,6 +39,7 @@ export function rowsToDptos(rows: string[][]): Dpto[] {
     .slice(1)
     .map<Dpto>((r) => ({
       idDpto: h.get(r, "id_dpto").trim(),
+      uf: h.get(r, "uf", ["unidad_funcional"]).trim(),
       dpto: h.get(r, "dpto").trim(),
       edificioRef: h.get(r, "edificio_ref").trim(),
     }))
@@ -47,7 +48,10 @@ export function rowsToDptos(rows: string[][]): Dpto[] {
 
 export async function getDptos(edificio?: string): Promise<Dpto[]> {
   if (isDemoMode()) return getDemoDptos(edificio);
-  const rows = await readRange(`${SHEETS.dptos}!A:C`);
+  // A:F y no A:C: con la uf en la B, edificio_ref quedó en la D y edificio_cuit en la E.
+  // Leer de más no cuesta nada y deja margen para la próxima columna; leer de menos deja
+  // a los dptos sin edificio y el selector vacío.
+  const rows = await readRange(`${SHEETS.dptos}!A:F`);
   const all = rowsToDptos(rows);
   if (!edificio) return all;
   return all.filter((d) => edificioMatches(d.edificioRef, edificio));

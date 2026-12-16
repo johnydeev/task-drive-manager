@@ -8,7 +8,12 @@ vi.mock("@/lib/api-client", () => ({
   api: {
     tareas: { create: vi.fn(), update: vi.fn() },
     edificios: { list: vi.fn().mockResolvedValue([{ nombre: "Edif A" }]) },
-    dptos: { list: vi.fn().mockResolvedValue([{ idDpto: "1", dpto: "1A", edificioRef: "Edif A" }]) },
+    dptos: {
+      list: vi.fn().mockResolvedValue([
+        { idDpto: "1", uf: "12", dpto: "1A", edificioRef: "Edif A" },
+        { idDpto: "2", uf: "", dpto: "2B", edificioRef: "Edif A" },
+      ]),
+    },
     proveedores: { list: vi.fn().mockResolvedValue([]) },
     partesComunes: { list: vi.fn().mockResolvedValue([]), add: vi.fn() },
     configuracion: { get: vi.fn().mockResolvedValue(null) },
@@ -50,6 +55,15 @@ describe("TareaForm (componente)", () => {
     renderForm();
     await user.click(screen.getByPlaceholderText("Elegí un edificio"));
     await waitFor(() => expect(screen.getByRole("option", { name: "Edif A" })).toBeInTheDocument());
+  });
+
+  it("muestra la UF junto al dpto en el selector, y solo el dpto si no tiene UF", async () => {
+    const user = userEvent.setup();
+    renderForm();
+    await user.click(screen.getByPlaceholderText("Elegí un edificio"));
+    await user.click(await screen.findByRole("option", { name: "Edif A" }));
+    expect(await screen.findByRole("option", { name: "1A — UF 12" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "2B" })).toBeInTheDocument();
   });
 
   it("bloquea el submit y muestra errores si faltan campos requeridos", async () => {

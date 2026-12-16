@@ -20,6 +20,8 @@ export interface Edificio {
 
 export interface Dpto {
   idDpto: string;
+  /** Unidad funcional. Puede venir vacía si todavía no se cargó en la planilla. */
+  uf: string;
   dpto: string;
   edificioRef: string;
 }

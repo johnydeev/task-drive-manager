@@ -19,35 +19,35 @@ const EDIFICIOS: Edificio[] = [
 
 const DPTOS: Dpto[] = [
   // Av. de Mayo 1316
-  { idDpto: "1316-1A", dpto: "1°A", edificioRef: "Av. de Mayo 1316" },
-  { idDpto: "1316-1B", dpto: "1°B", edificioRef: "Av. de Mayo 1316" },
-  { idDpto: "1316-2A", dpto: "2°A", edificioRef: "Av. de Mayo 1316" },
-  { idDpto: "1316-PB", dpto: "PB", edificioRef: "Av. de Mayo 1316" },
+  { idDpto: "1316-1A", uf: "1", dpto: "1°A", edificioRef: "Av. de Mayo 1316" },
+  { idDpto: "1316-1B", uf: "2", dpto: "1°B", edificioRef: "Av. de Mayo 1316" },
+  { idDpto: "1316-2A", uf: "3", dpto: "2°A", edificioRef: "Av. de Mayo 1316" },
+  { idDpto: "1316-PB", uf: "4", dpto: "PB", edificioRef: "Av. de Mayo 1316" },
   // Jufré 21
-  { idDpto: "j21-1", dpto: "1", edificioRef: "Jufré 21" },
-  { idDpto: "j21-2", dpto: "2", edificioRef: "Jufré 21" },
-  { idDpto: "j21-3", dpto: "3", edificioRef: "Jufré 21" },
+  { idDpto: "j21-1", uf: "1", dpto: "1", edificioRef: "Jufré 21" },
+  { idDpto: "j21-2", uf: "2", dpto: "2", edificioRef: "Jufré 21" },
+  { idDpto: "j21-3", uf: "3", dpto: "3", edificioRef: "Jufré 21" },
   // Sarmiento 845
-  { idDpto: "s845-A", dpto: "A", edificioRef: "Sarmiento 845" },
-  { idDpto: "s845-B", dpto: "B", edificioRef: "Sarmiento 845" },
-  { idDpto: "s845-C", dpto: "C", edificioRef: "Sarmiento 845" },
+  { idDpto: "s845-A", uf: "1", dpto: "A", edificioRef: "Sarmiento 845" },
+  { idDpto: "s845-B", uf: "2", dpto: "B", edificioRef: "Sarmiento 845" },
+  { idDpto: "s845-C", uf: "3", dpto: "C", edificioRef: "Sarmiento 845" },
   // Av. Corrientes 1234
-  { idDpto: "c1234-1", dpto: "1°", edificioRef: "Av. Corrientes 1234" },
-  { idDpto: "c1234-2", dpto: "2°", edificioRef: "Av. Corrientes 1234" },
+  { idDpto: "c1234-1", uf: "1", dpto: "1°", edificioRef: "Av. Corrientes 1234" },
+  { idDpto: "c1234-2", uf: "2", dpto: "2°", edificioRef: "Av. Corrientes 1234" },
   // Lavalle 567
-  { idDpto: "l567-A", dpto: "A", edificioRef: "Lavalle 567" },
-  { idDpto: "l567-B", dpto: "B", edificioRef: "Lavalle 567" },
+  { idDpto: "l567-A", uf: "1", dpto: "A", edificioRef: "Lavalle 567" },
+  { idDpto: "l567-B", uf: "2", dpto: "B", edificioRef: "Lavalle 567" },
   // Parte Común — "edificio" virtual que lista las partes comunes posibles de
   // cualquier consorcio. Aparece cuando se tilda "Parte común del edificio".
-  { idDpto: "pc-hall", dpto: "Hall de entrada", edificioRef: "Parte Común" },
-  { idDpto: "pc-palier", dpto: "Palier", edificioRef: "Parte Común" },
-  { idDpto: "pc-escalera", dpto: "Escalera", edificioRef: "Parte Común" },
-  { idDpto: "pc-terraza", dpto: "Terraza", edificioRef: "Parte Común" },
-  { idDpto: "pc-cochera", dpto: "Cochera", edificioRef: "Parte Común" },
-  { idDpto: "pc-sum", dpto: "SUM", edificioRef: "Parte Común" },
-  { idDpto: "pc-tanque", dpto: "Tanque de agua", edificioRef: "Parte Común" },
-  { idDpto: "pc-ascensor", dpto: "Ascensor", edificioRef: "Parte Común" },
-  { idDpto: "pc-fachada", dpto: "Fachada", edificioRef: "Parte Común" },
+  { idDpto: "pc-hall", uf: "", dpto: "Hall de entrada", edificioRef: "Parte Común" },
+  { idDpto: "pc-palier", uf: "", dpto: "Palier", edificioRef: "Parte Común" },
+  { idDpto: "pc-escalera", uf: "", dpto: "Escalera", edificioRef: "Parte Común" },
+  { idDpto: "pc-terraza", uf: "", dpto: "Terraza", edificioRef: "Parte Común" },
+  { idDpto: "pc-cochera", uf: "", dpto: "Cochera", edificioRef: "Parte Común" },
+  { idDpto: "pc-sum", uf: "", dpto: "SUM", edificioRef: "Parte Común" },
+  { idDpto: "pc-tanque", uf: "", dpto: "Tanque de agua", edificioRef: "Parte Común" },
+  { idDpto: "pc-ascensor", uf: "", dpto: "Ascensor", edificioRef: "Parte Común" },
+  { idDpto: "pc-fachada", uf: "", dpto: "Fachada", edificioRef: "Parte Común" },
 ];
 
 // Proveedores demo — en producción salen de la hoja `_Proveedores` externa.

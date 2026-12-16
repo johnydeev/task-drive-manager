@@ -7,7 +7,16 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Added
+- **Unidad funcional en el selector de dptos.** Al cargar una tarea, cada departamento muestra
+  su UF (`1°A — UF 12`), para no confundir unidades entre sí. Se toma de la columna `uf` de la
+  hoja `Dptos`; si está vacía, se muestra solo el departamento
+
 ### Fixed
+- **Al cargar una tarea, el selector de dptos quedaba vacío en todos los edificios.** Al agregar
+  la columna `uf` en la hoja `Dptos`, `edificio_ref` pasó de la C a la D y la app solo leía
+  `A:C`: los dptos llegaban sin edificio y el filtro los descartaba a todos. Ahora se lee `A:F`
+  (las partes comunes viven en su propia hoja y no estaban afectadas)
 - **La app instalada no rotaba en tablets.** Quedaba trabada en vertical aunque se girara el
   dispositivo (en el navegador sí rotaba). Ahora la orientación la decide la tablet. En iPad hay
   que desinstalar y volver a instalar la app para que tome el cambio

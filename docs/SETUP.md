@@ -29,7 +29,7 @@ npm run icons  # genera íconos PWA desde public/logo-source.png
 **Archivo principal** (`GOOGLE_SHEET_ID`) — tabs:
 
 - `Tareas` — hoja donde escribe la app (mapping de columnas por header en `lib/sheets/`)
-- `Dptos` — A=ID dpto, B=DPTO, C=Edificio ref (incluye un "edificio" virtual `Parte Común` con las partes comunes posibles)
+- `Dptos` — A=id_dpto, B=uf (unidad funcional), C=dpto, D=edificio_ref (el nombre canónico de `_Consorcios`, col A; los nombres alternativos no sirven para el filtro). Las partes comunes NO van acá: viven en el tab `Partes Comunes`. Se lee el rango `A:F` y las columnas se ubican por el nombre del header, no por su posición
 - `Usuarios` — A=email, B=nombre, C=rol (admin/supervisor), D=activo, E=creado_en
 - `Configuracion` — A=clave, B=valor. **⚠ El tab va SIN tilde** (`Configuracion`)
 - `Suscripciones` — notificaciones push, una fila por dispositivo. Headers exactos en A1:G1:

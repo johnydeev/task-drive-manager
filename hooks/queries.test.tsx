@@ -69,11 +69,11 @@ describe("hooks de datos por entidad", () => {
   });
 
   it("useDptos consulta por edificio y cachea bajo esa key", async () => {
-    vi.mocked(api.dptos.list).mockResolvedValue([{ idDpto: "1", dpto: "1A", edificioRef: "Edif A" }]);
+    vi.mocked(api.dptos.list).mockResolvedValue([{ idDpto: "1", uf: "12", dpto: "1A", edificioRef: "Edif A" }]);
     const { result } = renderHook(() => useDptos("Edif A", false), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(api.dptos.list).toHaveBeenCalledWith("Edif A");
-    expect(cacheDptos).toHaveBeenCalledWith("Edif A", [{ idDpto: "1", dpto: "1A", edificioRef: "Edif A" }]);
+    expect(cacheDptos).toHaveBeenCalledWith("Edif A", [{ idDpto: "1", uf: "12", dpto: "1A", edificioRef: "Edif A" }]);
   });
 
   it("usePartesComunes solo corre cuando parteComun=true", () => {

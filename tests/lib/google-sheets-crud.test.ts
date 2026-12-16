@@ -392,15 +392,66 @@ describe("updateConfiguracion (real)", () => {
 describe("getDptos (real)", () => {
   it("filtra por edificio de forma tolerante a acentos/mayusculas", async () => {
     mockRanges({
-      "Dptos!A:C": [
-        ["id_dpto", "dpto", "edificio_ref"],
-        ["1", "1A", "Belgrano 1429"],
-        ["2", "2B", "OTRO EDIFICIO"],
+      "Dptos!A:F": [
+        ["id_dpto", "uf", "dpto", "edificio_ref"],
+        ["1", "12", "1A", "Belgrano 1429"],
+        ["2", "13", "2B", "OTRO EDIFICIO"],
       ],
     });
     const dptos = await getDptos("BELGRANO 1429");
     expect(dptos).toHaveLength(1);
     expect(dptos[0].dpto).toBe("1A");
+  });
+
+  // La UF se agrego como columna B, asi que edificio_ref quedo en la D: el rango que se
+  // lee tiene que pasar de A:C a A:F o los dptos se quedan sin edificio y no filtran.
+  it("lee la uf y sigue leyendo edificio_ref aunque se corra de columna", async () => {
+    mockRanges({
+      "Dptos!A:F": [
+        ["id_dpto", "uf", "dpto", "edificio_ref", "edificio_cuit"],
+        ["1", "12", "1A", "Belgrano 1429", "30-123"],
+      ],
+    });
+    const [d] = await getDptos();
+    expect(d.uf).toBe("12");
+    expect(d.edificioRef).toBe("Belgrano 1429");
+  });
+
+  it("tolera la uf vacia", async () => {
+    mockRanges({
+      "Dptos!A:F": [
+        ["id_dpto", "uf", "dpto", "edificio_ref"],
+        ["1", "", "1A", "Belgrano 1429"],
+      ],
+    });
+    const [d] = await getDptos();
+    expect(d.uf).toBe("");
+  });
+
+  // Entre el deploy y el alta de la columna en la planilla, la hoja sigue teniendo los
+  // headers viejos: la app tiene que seguir andando, con la uf vacia.
+  it("funciona con la hoja vieja, sin columna uf", async () => {
+    mockRanges({
+      "Dptos!A:F": [
+        ["id_dpto", "dpto", "edificio_ref"],
+        ["1", "1A", "Belgrano 1429"],
+      ],
+    });
+    const [d] = await getDptos();
+    expect(d.uf).toBe("");
+    expect(d.dpto).toBe("1A");
+    expect(d.edificioRef).toBe("Belgrano 1429");
+  });
+
+  it("acepta el header escrito como unidad funcional", async () => {
+    mockRanges({
+      "Dptos!A:F": [
+        ["id_dpto", "Unidad Funcional", "dpto", "edificio_ref"],
+        ["1", "7", "1A", "Belgrano 1429"],
+      ],
+    });
+    const [d] = await getDptos();
+    expect(d.uf).toBe("7");
   });
 });
 
